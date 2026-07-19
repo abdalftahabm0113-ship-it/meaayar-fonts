@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مِعيار — استوديو الخطوط المتقدم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Tajawal:wght@400;500;700&family=Amiri:wght@400;700&family=Reem+Kufi:wght@400;600&family=Aref+Ruqaa:wght@400;700&family=Lateef&family=Almarai:wght@400;700&family=Markazi+Text:wght@400;700&family=Rakkas&family=Lalezar&family=Fraunces:opsz,wght@9..144,300;9..144,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  * {margin:0;padding:0;box-sizing:border-box;}
+  :root {--primary:#6366f1;--secondary:#ec4899;--accent:#f59e0b;--bg-dark:#0f172a;--bg-darker:#020617;--glass-light:rgba(255,255,255,0.1);--glass-border:rgba(255,255,255,0.2);--text-dark:#f1f5f9;--text-muted:#cbd5e1;--bg-light:#f8fafc;--text-light:#1e293b;--text-light-muted:#64748b;--app-bg-image:none;}
+  body {font-family:'Tajawal',sans-serif;transition:background 0.3s ease,color 0.3s ease;background:var(--bg-dark);color:var(--text-dark);min-height:100vh;}
+  body.light-mode {background:var(--bg-light);color:var(--text-light);}
+  body::before {content:'';position:fixed;inset:0;background-image:var(--app-bg-image);background-size:cover;background-position:center;background-attachment:fixed;opacity:0.5;z-index:-1;pointer-events:none;}
+  .glass {background:var(--glass-light);backdrop-filter:blur(10px);border:1px solid var(--glass-border);border-radius:16px;}
+  body.light-mode .glass {background:rgba(255,255,255,0.75);border-color:rgba(0,0,0,0.1);}
+  header {padding:20px;text-align:center;position:relative;overflow:hidden;}
+  header::before {content:'';position:absolute;top:-50%;right:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(99,102,241,0.1) 0%,transparent 70%);animation:float 8s ease-in-out infinite;}
+  @keyframes float {0%,100%{transform:translate(0,0)}50%{transform:translate(30px,30px)}}
+  .header-content {position:relative;z-index:1;}
+  h1 {font-family:'Fraunces',serif;font-size:clamp(28px,8vw,42px);font-weight:700;margin-bottom:8px;background:linear-gradient(135deg,var(--primary),var(--secondary));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+  .subtitle {font-size:13px;color:var(--text-muted);font-family:'IBM Plex Mono',monospace;letter-spacing:2px;text-transform:uppercase;}
+  body.light-mode .subtitle {color:var(--text-light-muted);}
+  .top-controls {display:flex;gap:12px;justify-content:center;padding:20px;flex-wrap:wrap;}
+  .btn-icon {width:44px;height:44px;border-radius:12px;border:none;background:var(--glass-light);color:var(--text-dark);cursor:pointer;font-size:20px;transition:all 0.3s ease;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(10px);}
+  .btn-icon:hover {background:rgba(99,102,241,0.2);transform:translateY(-2px);}
+  body.light-mode .btn-icon {color:var(--text-light);background:rgba(0,0,0,0.05);}
+  .tabs {display:flex;gap:8px;padding:20px;justify-content:center;flex-wrap:wrap;}
+  .tab-btn {padding:10px 20px;border:none;border-radius:12px;background:var(--glass-light);color:var(--text-muted);cursor:pointer;font-size:14px;font-family:'Tajawal',sans-serif;font-weight:600;transition:all 0.3s ease;backdrop-filter:blur(10px);}
+  .tab-btn.active {background:linear-gradient(135deg,var(--primary),var(--secondary));color:white;transform:scale(1.05);}
+  .tab-btn:hover {transform:translateY(-2px);}
+  body.light-mode .tab-btn {background:rgba(0,0,0,0.05);color:var(--text-light-muted);}
+  .panel {display:none;padding:20px;}
+  .panel.active {display:block;animation:slideIn 0.3s ease;}
+  @keyframes slideIn {from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+  textarea,input[type="text"],select {width:100%;padding:12px 16px;border-radius:12px;border:1px solid var(--glass-border);background:var(--glass-light);color:var(--text-dark);font-family:'IBM Plex Mono',monospace;font-size:14px;margin-bottom:12px;backdrop-filter:blur(10px);transition:all 0.3s ease;}
+  textarea:focus,input:focus,select:focus {outline:none;border-color:var(--primary);background:rgba(99,102,241,0.1);box-shadow:0 0 20px rgba(99,102,241,0.2);}
+  body.light-mode textarea,body.light-mode input[type="text"],body.light-mode select {background:rgba(0,0,0,0.05);border-color:rgba(0,0,0,0.1);color:var(--text-light);}
+  .chips {display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;}
+  .chip {padding:8px 16px;border-radius:20px;border:1px solid var(--glass-border);background:var(--glass-light);color:var(--text-muted);cursor:pointer;font-size:13px;font-family:'IBM Plex Mono',monospace;transition:all 0.3s ease;backdrop-filter:blur(10px);}
+  .chip:hover {background:rgba(99,102,241,0.2);border-color:var(--primary);}
+  .chip.active {background:linear-gradient(135deg,var(--primary),var(--secondary));color:white;border-color:var(--primary);}
+  body.light-mode .chip {background:rgba(0,0,0,0.05);color:var(--text-light-muted);}
+  .grid {display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-bottom:20px;}
+  .card {padding:20px;border-radius:16px;transition:all 0.3s ease;position:relative;overflow:hidden;}
+  .card::before {content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(135deg,rgba(99,102,241,0.1),rgba(236,72,153,0.1));opacity:0;transition:opacity 0.3s ease;}
+  .card:hover {transform:translateY(-8px);}
+  .card:hover::before {opacity:1;}
+  .card-content {position:relative;z-index:1;}
+  .font-name {font-size:18px;font-weight:600;margin-bottom:4px;}
+  .font-info {font-size:12px;color:var(--text-muted);font-family:'IBM Plex Mono',monospace;margin-bottom:12px;}
+  body.light-mode .font-info {color:var(--text-light-muted);}
+  .specimen {font-size:24px;line-height:1.4;margin-bottom:8px;word-wrap:break-word;}
+  .star-btn {position:absolute;top:16px;right:16px;background:none;border:none;font-size:24px;cursor:pointer;opacity:0.6;transition:all 0.3s ease;z-index:2;}
+  .star-btn:hover {opacity:1;transform:scale(1.2);}
+  .settings-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;}
+  .theme-option {padding:16px;border-radius:12px;border:2px solid var(--glass-border);background:var(--glass-light);cursor:pointer;text-align:center;font-size:13px;transition:all 0.3s ease;font-weight:600;}
+  .theme-option:hover {border-color:var(--primary);}
+  .theme-option.active {border-color:var(--primary);background:rgba(99,102,241,0.2);transform:scale(1.05);}
+  input[type="range"] {width:100%;height:6px;border-radius:3px;background:var(--glass-light);outline:none;-webkit-appearance:none;margin-bottom:12px;}
+  input[type="range"]::-webkit-slider-thumb {-webkit-appearance:none;appearance:none;width:18px;height:18px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--secondary));cursor:pointer;transition:all 0.2s ease;}
+  input[type="range"]::-webkit-slider-thumb:hover {transform:scale(1.2);box-shadow:0 0 15px rgba(99,102,241,0.5);}
+  input[type="range"]::-moz-range-thumb {width:18px;height:18px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--secondary));cursor:pointer;border:none;}
+  input[type="color"] {width:100%;height:44px;border-radius:12px;border:1px solid var(--glass-border);background:var(--glass-light);cursor:pointer;padding:4px;margin-bottom:12px;}
+  body.theme-blue-dark {--bg-dark:#0f172a;--primary:#3b82f6;}
+  body.theme-purple-dark {--bg-dark:#1e1b4b;--primary:#a855f7;}
+  body.theme-pink-dark {--bg-dark:#1f0f2e;--primary:#ec4899;--secondary:#f43f5e;}
+  body.theme-green-dark {--bg-dark:#052e1c;--primary:#10b981;--secondary:#059669;}
+  body.theme-gradient {background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);}
+  .empty {text-align:center;padding:40px 20px;color:var(--text-muted);font-family:'IBM Plex Mono',monospace;font-size:14px;}
+  footer {text-align:center;padding:20px;font-size:12px;color:var(--text-muted);border-top:1px solid var(--glass-border);font-family:'IBM Plex Mono',monospace;}
+  body.light-mode footer {border-color:rgba(0,0,0,0.1);color:var(--text-light-muted);}
+  @media (max-width:640px) {.grid {grid-template-columns:1fr}h1 {font-size:24px}.tabs {gap:4px}.tab-btn {padding:8px 16px;font-size:12px}}
+  .upload-btn {padding:12px 20px;background:linear-gradient(135deg,var(--primary),var(--secondary));color:white;border:none;border-radius:12px;cursor:pointer;font-weight:600;transition:all 0.3s ease;font-family:'Tajawal',sans-serif;display:inline-block;}
+  .upload-btn:hover {transform:translateY(-2px);box-shadow:0 10px 25px rgba(99,102,241,0.3);}
+  #fileInput {display:none;}
+  .control-label {font-size:12px;color:var(--text-muted);font-family:'IBM Plex Mono',monospace;margin-bottom:6px;display:block;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;}
+  body.light-mode .control-label {color:var(--text-light-muted);}
+  .value-display {display:inline-block;margin-left:4px;color:var(--primary);font-weight:700;}
+  .section-title {font-size:18px;font-weight:700;margin:24px 0 14px;display:flex;align-items:center;gap:8px;}
+  canvas#drawCanvas {width:100%;touch-action:none;border-radius:16px;cursor:crosshair;display:block;}
+  .letters-row {display:flex;gap:10px;flex-wrap:wrap;margin:14px 0;}
+  .letter-chip {position:relative;width:70px;height:70px;border-radius:12px;overflow:hidden;}
+  .letter-chip img {width:100%;height:100%;object-fit:contain;}
+  .letter-chip .rm {position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#ef4444;color:#fff;border:none;font-size:12px;cursor:pointer;line-height:20px;padding:0;}
+  .btn {padding:12px 22px;border:none;border-radius:12px;cursor:pointer;font-weight:700;font-family:'Tajawal',sans-serif;transition:all 0.25s ease;}
+  .btn-primary {background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;}
+  .btn-primary:hover {transform:translateY(-2px);box-shadow:0 10px 22px rgba(99,102,241,.3);}
+  .btn-outline {background:var(--glass-light);color:var(--text-dark);border:1px solid var(--glass-border);}
+  body.light-mode .btn-outline {color:var(--text-light);}
+  .btns-row {display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;}
+  .tip-box {background:linear-gradient(135deg,rgba(99,102,241,.12),rgba(236,72,153,.12));border:1px solid var(--glass-border);border-radius:14px;padding:16px;margin-top:16px;font-size:14px;line-height:1.9;}
+  .tip-box b {color:var(--primary);}
+  .bg-swatch {height:64px;border-radius:12px;cursor:pointer;border:2px solid transparent;transition:all .25s ease;position:relative;}
+  .bg-swatch.active {border-color:var(--primary);transform:scale(1.05);}
+  .poster-grid {display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;}
+  .poster-card {aspect-ratio:1;border-radius:16px;display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden;position:relative;border:2px solid transparent;transition:all .25s ease;padding:12px;text-align:center;}
+  .poster-card.active {border-color:var(--primary);transform:scale(1.04);}
+  .poster-card span {word-break:break-word;}
+  .poster-preview {border-radius:20px;padding:50px 20px;text-align:center;display:flex;align-items:center;justify-content:center;min-height:220px;margin-top:16px;}
+  .poster-preview span {word-break:break-word;}
+</style>
+</head>
+<body class="light-mode theme-blue-dark">
+
+<header>
+  <div class="header-content">
+    <div class="subtitle">✨ Font Specimen Studio Premium ✨</div>
+    <h1>مِعيار Meaayar</h1>
+    <p style="color:var(--text-muted);font-size:14px;margin-top:8px;">استوديو الخطوط المتقدم - تصميم عصري احترافي</p>
+  </div>
+</header>
+
+<div class="top-controls">
+  <button class="btn-icon" id="themeToggle" title="تغيير الوضع">🌙</button>
+</div>
+
+<div class="tabs">
+  <button class="tab-btn active" data-tab="browse">📚 استعراض</button>
+  <button class="tab-btn" data-tab="posters">🖼️ تصاميم جاهزة</button>
+  <button class="tab-btn" data-tab="design">✏️ تصميم خط</button>
+  <button class="tab-btn" data-tab="settings">🎨 الإعدادات</button>
+</div>
+
+<div class="panel active" id="panel-browse">
+  <div style="padding:20px;display:flex;flex-direction:column;gap:16px;">
+    <textarea id="previewText" placeholder="اكتب هنا النص اللي تحب تختبره..." data-default="التصميم الجيد هو أبسط تفسير ممكن" style="min-height:80px;">التصميم الجيد هو أبسط تفسير ممكن</textarea>
+
+    <div>
+      <label class="control-label">🔤 نوع الخط</label>
+      <div class="chips" id="filterRow">
+        <button class="chip active" data-filter="all">الكل</button>
+        <button class="chip" data-filter="ar">عربي</button>
+        <button class="chip" data-filter="en">إنجليزي</button>
+      </div>
+    </div>
+
+    <input type="text" id="searchBox" placeholder="🔍 ابحث عن خط...">
+
+    <label class="upload-btn" for="fileInput" style="text-align:center;">+ رفع خط مخصص</label>
+    <input type="file" id="fileInput" accept=".ttf,.otf,.woff,.woff2">
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <div>
+        <label class="control-label">حجم: <span class="value-display" id="sizeVal">28</span>px</label>
+        <input type="range" id="sizeRange" min="14" max="60" value="28">
+      </div>
+      <div>
+        <label class="control-label">تباعد: <span class="value-display" id="spaceVal">0</span>px</label>
+        <input type="range" id="spaceRange" min="-2" max="10" value="0">
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <div>
+        <label class="control-label">السطر: <span class="value-display" id="lineVal">1.25</span></label>
+        <input type="range" id="lineRange" min="0.9" max="2.2" step="0.05" value="1.25">
+      </div>
+      <div>
+        <label class="control-label">السُمك</label>
+        <select id="weightSelect">
+          <option value="300">خفيف</option>
+          <option value="400" selected>عادي</option>
+          <option value="600">ثقيل</option>
+          <option value="800">جداً ثقيل</option>
+        </select>
+      </div>
+    </div>
+
+    <div>
+      <label class="control-label">🎨 لون النص</label>
+      <input type="color" id="textColor" value="#6366f1">
+    </div>
+
+    <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;">
+      <input type="checkbox" id="smartMode" checked style="width:auto;margin:0;">
+      🤖 تحسين تلقائي ذكي للعرض (يضبط التباعد والسطر حسب طول النص ونوع الخط)
+    </label>
+  </div>
+
+  <div class="grid" id="fontGrid"></div>
+  <div class="empty" id="emptyMsg" style="display:none;">لا توجد خطوط مطابقة</div>
+</div>
+
+<div class="panel" id="panel-posters">
+  <div style="padding:20px;">
+    <input type="text" id="posterText" placeholder="اكتب الكلمة أو الجملة هنا..." value="مِعيار">
+    <div class="section-title">🖼️ اختر قالب</div>
+    <div class="poster-grid" id="posterGrid"></div>
+    <div class="poster-preview" id="posterPreview"></div>
+  </div>
+</div>
+
+<div class="panel" id="panel-design">
+  <div style="padding:20px;">
+    <div class="glass" style="padding:16px;margin-bottom:16px;">
+      <p style="font-size:13px;line-height:1.8;">ارسم أي حرف بإصبعك، احفظه، وكرر مع حروف تانية. بعدين اكتب كلمة وهتتكوّن من الحروف اللي رسمتها. ⚠️ هذي معاينة داخل الصفحة بس، مش ملف خط (ttf.) قابل للتحميل في برامج تانية.</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <div>
+        <label class="control-label">🎨 لون الفرشاة</label>
+        <input type="color" id="brushColor" value="#1e293b">
+      </div>
+      <div>
+        <label class="control-label">🖌️ لون الخلفية</label>
+        <input type="color" id="canvasBg" value="#f8fafc">
+      </div>
+    </div>
+
+    <label class="control-label">سُمك الفرشاة: <span class="value-display" id="brushVal">6</span>px</label>
+    <input type="range" id="brushSize" min="2" max="20" value="6">
+
+    <div class="glass" style="padding:10px;margin-top:8px;">
+      <canvas id="drawCanvas" width="600" height="320"></canvas>
+    </div>
+
+    <div class="btns-row">
+      <button class="btn btn-primary" id="saveLetterBtn">✓ حفظ الحرف</button>
+      <button class="btn btn-outline" id="clearCanvasBtn">مسح</button>
+      <button class="btn btn-outline" id="aiTipsBtn">🤖 نصائح ذكية</button>
+    </div>
+
+    <div class="tip-box" id="tipBox" style="display:none;"></div>
+
+    <div class="section-title">📁 الحروف المحفوظة</div>
+    <div class="letters-row" id="lettersRow"></div>
+    <div class="empty" id="lettersEmpty">لسا ما حفظت أي حرف</div>
+
+    <div class="section-title">👁️ معاينة خطك المرسوم</div>
+    <input type="text" id="wordPreviewInput" placeholder="اكتب كلمة بنفس الحروف اللي رسمتها">
+    <div class="glass" id="wordPreviewBox" style="padding:20px;min-height:100px;display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:center;"></div>
+  </div>
+</div>
+
+<div class="panel" id="panel-settings">
+  <div style="padding:20px;">
+    <div class="section-title">🎨 اختر الثيم</div>
+    <div class="settings-grid">
+      <div class="theme-option" data-theme="light-mode">☀️ فاتح</div>
+      <div class="theme-option active" data-theme="theme-blue-dark">🔵 أزرق</div>
+      <div class="theme-option" data-theme="theme-purple-dark">💜 بنفسجي</div>
+      <div class="theme-option" data-theme="theme-pink-dark">🌸 وردي</div>
+      <div class="theme-option" data-theme="theme-green-dark">🌿 أخضر</div>
+      <div class="theme-option" data-theme="theme-gradient">🌈 تدرج</div>
+    </div>
+
+    <div class="section-title">🖼️ خلفية التطبيق</div>
+    <div class="settings-grid" id="bgGrid"></div>
+
+    <div class="section-title">ℹ️ عن التطبيق</div>
+    <div class="glass" style="padding:16px;margin-bottom:20px;">
+      <p style="font-size:13px;line-height:1.6;">
+        <strong>مِعيار</strong> استوديو خطوط احترافي:
+        <br>✨ 10 خطوط عربي/إنجليزي جاهزة بألوان قابلة للتغيير
+        <br>🖼️ 10 تصاميم/بوسترات جاهزة
+        <br>✏️ رسم خط بإصبعك مع اختيار الألوان
+        <br>🤖 نصائح تصميم ذكية تلقائية
+        <br>🎨 ثيمات وخلفيات متعددة
+        <br>💾 رفع خطوط مخصصة
+      </p>
+    </div>
+  </div>
+</div>
+
+<footer>Made with ❤️ | مِعيار Meaayar © 2026</footer>
+
+<script>
+const fonts=[
+  {name:'Cairo',family:"'Cairo',sans-serif",cat:'ar'},
+  {name:'Tajawal',family:"'Tajawal',sans-serif",cat:'ar'},
+  {name:'Amiri',family:"'Amiri',serif",cat:'ar'},
+  {name:'Reem Kufi',family:"'Reem Kufi',sans-serif",cat:'ar'},
+  {name:'Aref Ruqaa',family:"'Aref Ruqaa',serif",cat:'ar'},
+  {name:'Almarai',family:"'Almarai',sans-serif",cat:'ar'},
+  {name:'Rakkas',family:"'Rakkas',serif",cat:'ar'},
+  {name:'Lalezar',family:"'Lalezar',serif",cat:'ar'},
+  {name:'Markazi Text',family:"'Markazi Text',serif",cat:'ar'},
+  {name:'Fraunces',family:"'Fraunces',serif",cat:'en'}
+];
+let favs=new Set(),activeFilter='all',searchTerm='',isDarkMode=true;
+
+document.getElementById('themeToggle').addEventListener('click',()=>{
+  isDarkMode=!isDarkMode;
+  document.body.classList.toggle('light-mode');
+  document.getElementById('themeToggle').textContent=isDarkMode?'☀️':'🌙';
+});
+
+document.querySelectorAll('.theme-option').forEach(opt=>{
+  opt.addEventListener('click',()=>{
+    document.querySelectorAll('.theme-option').forEach(o=>o.classList.remove('active'));
+    opt.classList.add('active');
+    const theme=opt.dataset.theme;
+    const lightOn=document.body.classList.contains('light-mode');
+    document.body.className=theme;
+    if(theme==='light-mode'){isDarkMode=false;document.getElementById('themeToggle').textContent='🌙';}
+    else{ if(lightOn) document.body.classList.add('light-mode'); }
+  });
+});
+
+const backgrounds=[
+  {name:'بدون',css:'none'},
+  {name:'شبكي هادئ',css:"radial-gradient(circle at 20% 20%, rgba(99,102,241,.25), transparent 40%), radial-gradient(circle at 80% 80%, rgba(236,72,153,.25), transparent 40%)"},
+  {name:'موجات',css:"repeating-linear-gradient(135deg, rgba(99,102,241,.08) 0 20px, transparent 20px 40px)"},
+  {name:'نقاط',css:"radial-gradient(rgba(99,102,241,.25) 1.5px, transparent 1.5px)"},
+  {name:'غروب',css:"linear-gradient(160deg, rgba(245,158,11,.25), rgba(236,72,153,.2), transparent)"},
+  {name:'محيط',css:"linear-gradient(160deg, rgba(59,130,246,.25), rgba(16,185,129,.2), transparent)"},
+  {name:'شفق',css:"linear-gradient(160deg, rgba(168,85,247,.28), rgba(236,72,153,.15), transparent)"},
+  {name:'غابة',css:"linear-gradient(160deg, rgba(16,185,129,.25), rgba(5,150,105,.15), transparent)"},
+];
+const bgGrid=document.getElementById('bgGrid');
+backgrounds.forEach((bg,i)=>{
+  const el=document.createElement('div');
+  el.className='theme-option bg-swatch'+(i===0?' active':'');
+  el.style.background=bg.css==='none'?'repeating-conic-gradient(#ddd 0% 25%, #eee 0% 50%)':bg.css;
+  el.style.backgroundSize=bg.name==='نقاط'?'16px 16px':'cover';
+  el.title=bg.name;
+  el.addEventListener('click',()=>{
+    document.querySelectorAll('.bg-swatch').forEach(o=>o.classList.remove('active'));
+    el.classList.add('active');
+    document.documentElement.style.setProperty('--app-bg-image', bg.css==='none'?'none':bg.css);
+  });
+  bgGrid.appendChild(el);
+});
+
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('panel-'+btn.dataset.tab).classList.add('active');
+  });
+});
+
+function autoClear(el){
+  el.addEventListener('focus',function(){
+    if(this.value===this.dataset.default){ this.value=''; render && render(); }
+  });
+  el.addEventListener('blur',function(){
+    if(this.value.trim()==='') { this.value=this.dataset.default; render && render(); }
+  });
+}
+
+const grid=document.getElementById('fontGrid'),previewText=document.getElementById('previewText'),
+sizeRange=document.getElementById('sizeRange'),spaceRange=document.getElementById('spaceRange'),
+lineRange=document.getElementById('lineRange'),weightSelect=document.getElementById('weightSelect'),
+textColor=document.getElementById('textColor'),smartMode=document.getElementById('smartMode');
+
+autoClear(previewText);
+[sizeRange,spaceRange,lineRange,weightSelect,textColor,smartMode].forEach(el=>el.addEventListener('input',render));
+previewText.addEventListener('input',render);
+
+function render(){
+  const text=previewText.value||'نص تجريبي';
+  let list=fonts.filter(f=>{
+    if(activeFilter!=='all'&&activeFilter!==f.cat) return false;
+    return !searchTerm || f.name.toLowerCase().includes(searchTerm.toLowerCase());
+  });
+  grid.innerHTML='';
+  document.getElementById('emptyMsg').style.display=list.length?'none':'block';
+
+  let size=+sizeRange.value, spacing=+spaceRange.value, lh=+lineRange.value;
+  if(smartMode.checked){
+    if(text.length>40) size=Math.max(16,size-8);
+    else if(text.length>20) size=Math.max(18,size-4);
+  }
+  const weight=weightSelect.value, color=textColor.value;
+
+  list.forEach(f=>{
+    let fSpacing=spacing, fLh=lh;
+    if(smartMode.checked && f.cat==='ar'){ fLh=Math.max(lh,1.5); fSpacing=Math.max(spacing,0); }
+    const card=document.createElement('div');
+    card.className='card glass';
+    card.innerHTML=`<button class="star-btn" data-name="${f.name}">★</button><div class="card-content"><div class="font-name">${f.name}</div><div class="font-info">${f.cat==='ar'?'ARABIC':'LATIN'}</div><div class="specimen" style="font-family:${f.family};font-size:${size}px;letter-spacing:${fSpacing}px;line-height:${fLh};font-weight:${weight};direction:${f.cat==='ar'?'rtl':'ltr'};color:${color};">${text}</div></div>`;
+    grid.appendChild(card);
+  });
+  grid.querySelectorAll('.star-btn').forEach(btn=>{
+    const name=btn.dataset.name;
+    if(favs.has(name)) btn.textContent='★';
+    btn.addEventListener('click',()=>{ favs.has(name)?favs.delete(name):favs.add(name); render(); });
+  });
+}
+document.getElementById('filterRow').addEventListener('click',e=>{
+  if(e.target.classList.contains('chip')){
+    document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+    e.target.classList.add('active'); activeFilter=e.target.dataset.filter; render();
+  }
+});
+document.getElementById('searchBox').addEventListener('input',e=>{ searchTerm=e.target.value; render(); });
+document.getElementById('fileInput').addEventListener('change', async(e)=>{
+  const file=e.target.files[0]; if(!file) return;
+  const buf=await file.arrayBuffer(), fam='Custom_'+file.name.replace(/[^a-zA-Z0-9]/g,'_');
+  try{
+    const fontFace=new FontFace(fam,buf); await fontFace.load(); document.fonts.add(fontFace);
+    fonts.unshift({name:file.name.replace(/\.[^.]+$/,''),family:`'${fam}'`,cat:'ar'}); render();
+  }catch(err){ alert('خطأ في تحميل الخط!'); }
+});
+sizeRange.addEventListener('input',e=>document.getElementById('sizeVal').textContent=e.target.value);
+spaceRange.addEventListener('input',e=>document.getElementById('spaceVal').textContent=e.target.value);
+lineRange.addEventListener('input',e=>document.getElementById('lineVal').textContent=e.target.value);
+
+const posters=[
+  {name:'ذهبي فاخر',bg:'linear-gradient(135deg,#1a1a1a,#3d2b1f)',color:'#e8c168',font:"'Aref Ruqaa',serif"},
+  {name:'غروب دافئ',bg:'linear-gradient(135deg,#f97316,#ec4899)',color:'#fff',font:"'Rakkas',serif"},
+  {name:'محيط هادئ',bg:'linear-gradient(135deg,#0ea5e9,#0f172a)',color:'#fff',font:"'Cairo',sans-serif"},
+  {name:'ورقي كلاسيك',bg:'#f5f0e6',color:'#3d2b1f',font:"'Amiri',serif"},
+  {name:'نيون ليلي',bg:'#0f0f1a',color:'#a855f7',font:"'Lalezar',serif"},
+  {name:'زهري ناعم',bg:'linear-gradient(135deg,#fbcfe8,#f9a8d4)',color:'#831843',font:"'Almarai',sans-serif"},
+  {name:'أخضر طبيعي',bg:'linear-gradient(135deg,#065f46,#10b981)',color:'#fff',font:"'Reem Kufi',sans-serif"},
+  {name:'رمادي عصري',bg:'#1e293b',color:'#f1f5f9',font:"'Tajawal',sans-serif"},
+  {name:'أبيض بسيط',bg:'#ffffff',color:'#111827',font:"'Markazi Text',serif"},
+  {name:'بنفسجي ملكي',bg:'linear-gradient(135deg,#312e81,#6366f1)',color:'#fbbf24',font:"'Aref Ruqaa',serif"}
+];
+const posterGrid=document.getElementById('posterGrid'), posterPreview=document.getElementById('posterPreview'), posterText=document.getElementById('posterText');
+autoClear(Object.assign(posterText,{dataset:{default:'مِعيار'}}));
+let activePoster=0;
+function renderPosters(){
+  posterGrid.innerHTML='';
+  posters.forEach((p,i)=>{
+    const c=document.createElement('div');
+    c.className='poster-card'+(i===activePoster?' active':'');
+    c.style.background=p.bg;
+    c.innerHTML=`<span style="font-family:${p.font};color:${p.color};font-size:15px;">${p.name}</span>`;
+    c.addEventListener('click',()=>{ activePoster=i; renderPosters(); });
+    posterGrid.appendChild(c);
+  });
+  const p=posters[activePoster];
+  posterPreview.style.background=p.bg;
+  const t=posterText.value||'مِعيار';
+  posterPreview.innerHTML=`<span style="font-family:${p.font};color:${p.color};font-size:clamp(28px,7vw,52px);font-weight:700;">${t}</span>`;
+}
+posterText.addEventListener('input',renderPosters);
+
+const canvas=document.getElementById('drawCanvas'), ctx=canvas.getContext('2d');
+const brushColor=document.getElementById('brushColor'), canvasBg=document.getElementById('canvasBg'), brushSize=document.getElementById('brushSize');
+let drawing=false, lastX=0, lastY=0, strokeCount=0, maxSize=0, minSize=999;
+
+function resizeCanvas(){
+  const ratio=window.devicePixelRatio||1;
+  const w=canvas.clientWidth;
+  canvas.width=w*ratio; canvas.height=(w*320/600)*ratio;
+  ctx.scale(ratio,ratio);
+  fillBg();
+}
+function fillBg(){ ctx.fillStyle=canvasBg.value; ctx.fillRect(0,0,canvas.width,canvas.height); }
+window.addEventListener('resize',resizeCanvas);
+setTimeout(resizeCanvas,50);
+canvasBg.addEventListener('input',()=>{ fillBg(); });
+
+function getPos(e){
+  const rect=canvas.getBoundingClientRect();
+  const cx=(e.touches?e.touches[0].clientX:e.clientX)-rect.left;
+  const cy=(e.touches?e.touches[0].clientY:e.clientY)-rect.top;
+  return {x:cx,y:cy};
+}
+function startDraw(e){ drawing=true; const p=getPos(e); lastX=p.x; lastY=p.y; strokeCount++; e.preventDefault(); }
+function moveDraw(e){
+  if(!drawing) return;
+  const p=getPos(e);
+  ctx.strokeStyle=brushColor.value; ctx.lineWidth=+brushSize.value; ctx.lineCap='round'; ctx.lineJoin='round';
+  ctx.beginPath(); ctx.moveTo(lastX,lastY); ctx.lineTo(p.x,p.y); ctx.stroke();
+  lastX=p.x; lastY=p.y; e.preventDefault();
+}
+function endDraw(){ drawing=false; }
+canvas.addEventListener('mousedown',startDraw); canvas.addEventListener('mousemove',moveDraw);
+window.addEventListener('mouseup',endDraw);
+canvas.addEventListener('touchstart',startDraw,{passive:false});
+canvas.addEventListener('touchmove',moveDraw,{passive:false});
+canvas.addEventListener('touchend',endDraw);
+brushSize.addEventListener('input',e=>document.getElementById('brushVal').textContent=e.target.value);
+
+document.getElementById('clearCanvasBtn').addEventListener('click',()=>{ fillBg(); });
+
+let savedLetters=[];
+const lettersRow=document.getElementById('lettersRow');
+function renderLetters(){
+  lettersRow.innerHTML='';
+  document.getElementById('lettersEmpty').style.display=savedLetters.length?'none':'block';
+  savedLetters.forEach((l,i)=>{
+    const d=document.createElement('div'); d.className='letter-chip';
+    d.innerHTML=`<img src="${l.img}"><button class="rm" data-i="${i}">×</button>`;
+    lettersRow.appendChild(d);
+  });
+  lettersRow.querySelectorAll('.rm').forEach(btn=>{
+    btn.addEventListener('click',()=>{ savedLetters.splice(+btn.dataset.i,1); renderLetters(); renderWordPreview(); });
+  });
+}
+document.getElementById('saveLetterBtn').addEventListener('click',()=>{
+  const dataUrl=canvas.toDataURL('image/png');
+  savedLetters.push({img:dataUrl});
+  const size=+brushSize.value; maxSize=Math.max(maxSize,size); minSize=Math.min(minSize,size);
+  renderLetters(); fillBg();
+});
+
+const wordPreviewInput=document.getElementById('wordPreviewInput'), wordPreviewBox=document.getElementById('wordPreviewBox');
+function renderWordPreview(){
+  wordPreviewBox.innerHTML='';
+  const word=wordPreviewInput.value;
+  if(!word || !savedLetters.length) return;
+  for(let i=0;i<word.length;i++){
+    const l=savedLetters[i % savedLetters.length];
+    const img=document.createElement('img');
+    img.src=l.img; img.style.height='54px'; img.style.objectFit='contain';
+    wordPreviewBox.appendChild(img);
+  }
+}
+wordPreviewInput.addEventListener('input',renderWordPreview);
+
+document.getElementById('aiTipsBtn').addEventListener('click',()=>{
+  const tipBox=document.getElementById('tipBox');
+  const tips=[];
+  if(savedLetters.length===0){
+    tips.push('لسا ما حفظت أي حرف — ارسم حرف واحد على الأقل وبعدين اضغط هنا عشان أقيّمه.');
+  } else {
+    if(savedLetters.length<3) tips.push('حاول ترسم 3 حروف على الأقل عشان تقدر تكوّن كلمات وتشوف التناسق بينها.');
+    if(maxSize && minSize && (maxSize-minSize>8)) tips.push('لاحظت إنك بدّلت سُمك الفرشاة كتير بين الحروف — حافظ على نفس السُمك تقريباً عشان الخط يطلع متناسق.');
+    else tips.push('سُمك الخط متناسق بين الحروف، ممتاز 👍');
+    tips.push('للحروف العربية: خلي زاوية ميلان الحرف نفسها في كل الحروف (كلها تميل يمين أو كلها مستقيمة) عشان يبين كخط واحد متماسك.');
+    tips.push('اترك مسافة متساوية تقريباً بين كل حرف والتاني بالورقة أو الكانفاس عشان يسهل التجميع لاحقاً.');
+  }
+  tipBox.innerHTML='🤖 <b>نصائح لتحسين خطك:</b><br>• '+tips.join('<br>• ');
+  tipBox.style.display='block';
+});
+
+render();
+renderPosters();
+renderLetters();
+</script>
+</body>
+  </html>
